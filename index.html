@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <title>My to do list</title>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-sm navbar-dark bg-dark mb-10">
+        <div class="container-fluid justify-content-center">
+            <!-- Logo -->
+             <a class="navbar-brand" href="#">Bienvenue sur votre liste de tâches! n'oubliez pas de les compléter</a>
+        </div>
+    </nav>
+
+    <!-- Ajouter une tâche -->
+    <div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-1"></div>
+        <div class="col-md-10">
+            <div class="card p-1">
+                <div class="input-group mb-3">
+                    <input type="text" class="form-control" id="addTaskInput" placeholder="Ajouter une tâche">
+                    <a class="btn btn-success" id="btnAdd" type="button">Ajouter</a>
+                </div>
+                <!-- Liste des tâches -->
+            <ul class="list-group" mt-3>
+                <li class="list-group-item d-flex justify-content-between">
+                    Kevin <span class="badge">
+                    <a class="btn btn-success" type="button">Ajouter</a>
+                    <a class="btn btn-danger" type="button">Supprimer</a>
+                    </span>
+                </li>
+            </ul>
+            </div>
+
+        </div>
+        <div class="col-md-1"></div>
+    </div>
+
+    <script>
+        //tableau pour stocker les tâches
+        let taskList = [];
+        let task = document.getElementById("addTaskInput");
+        let btnAdd = document.getElementById("btnAdd");
+
+        //fonction pour ajouter une tâche
+        btnAdd.addEventListener("click", function(){
+            let toDo = task.value ; //récupérer la valeur de l'input
+            taskList.push(toDo);
+            console.log(taskList);  
+        });
+    </script> 
+</body>
+</html>
